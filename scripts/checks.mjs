@@ -16,15 +16,12 @@ page.on('console', (message) => {
 });
 page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`));
 
-// 1) Forzar empates técnicos con tolerancia y umbral máximos.
+// 1) Forzar empates técnicos con el umbral de ratio máximo.
 await page.goto('http://localhost:5173/?case=ties#simulacion/5', {
   waitUntil: 'domcontentloaded',
 });
 await page.waitForTimeout(1200);
 
-const tolerance = page.getByLabel('Tolerancia de empate socioeconómico');
-await tolerance.focus();
-await page.keyboard.press('End');
 const ratioThreshold = page.getByLabel(
   'Diferencia mínima de ratio Nivel Medio / NNJ',
 );
@@ -77,7 +74,7 @@ await emptyPage.screenshot({ path: `${outDir}/empty-report-page.png` });
 
 // 3) Móvil actualizado.
 const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } });
-for (const index of [0, 8, 9]) {
+for (const index of [0, 7, 8]) {
   await mobile.goto(`http://localhost:5173/?mobile=${index}#simulacion/${index}`, {
     waitUntil: 'domcontentloaded',
   });
@@ -149,7 +146,7 @@ await calcPage.getByLabel('Nivel Medio de Grupo Los Robles').fill('2');
 await calcPage.getByRole('button', { name: 'Agregar postulación' }).click();
 await calcPage.getByLabel('Nombre de P-01').fill('Ana Pérez');
 await calcPage.getByLabel('Cargo de Ana Pérez').selectOption('responsableGrupo');
-await calcPage.getByLabel('RSH de Ana Pérez').fill('12');
+await calcPage.getByLabel('Tramo RSH de Ana Pérez').fill('12');
 
 await calcPage.getByRole('tab', { name: 'Parámetros' }).click();
 await calcPage.waitForTimeout(300);

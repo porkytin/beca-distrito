@@ -141,8 +141,10 @@ export function CalcResults({
           <span className="panel-note">
             {formatNumber(ranked.length)}{' '}
             {ranked.length === 1 ? 'postulante' : 'postulantes'} ·{' '}
-            {formatNumber(simulation.buckets.length)}{' '}
-            {simulation.buckets.length === 1 ? 'balde' : 'baldes'}
+            {formatNumber(allocation.tieGroups.length)}{' '}
+            {allocation.tieGroups.length === 1
+              ? 'empate técnico'
+              : 'empates técnicos'}
           </span>
         }
       >
@@ -160,8 +162,7 @@ export function CalcResults({
                   <th>Postulante</th>
                   <th>Grupo</th>
                   <th>Cargo</th>
-                  <th className="num">RSH</th>
-                  <th>Balde</th>
+                  <th className="num">Tramo RSH</th>
                   <th className="num">Ratio</th>
                   <th>Empate</th>
                   <th className="num">Monto</th>
@@ -197,11 +198,6 @@ export function CalcResults({
                       </td>
                       <td className="num">
                         <span className="rsh-value">{member.applicant.rsh}</span>
-                      </td>
-                      <td>
-                        <span className="bucket-tag">
-                          B{member.bucketIndex + 1}
-                        </span>
                       </td>
                       <td className="num">
                         {formatRatio(member.applicant.groupRatio)}

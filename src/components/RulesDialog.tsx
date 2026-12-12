@@ -18,13 +18,13 @@ const RULES: { title: string; body: ReactNode }[] = [
     ),
   },
   {
-    title: 'Baldes por situación socioeconómica',
+    title: 'Ordenamiento por situación socioeconómica',
     body: (
       <>
-        Los postulantes admisibles se ordenan por <strong>percentil RSH</strong>{' '}
-        ascendente (menor percentil, mayor vulnerabilidad) y se agrupan en
-        baldes del ancho de la tolerancia. Quienes caen en el mismo balde se
-        consideran empatados en RSH.
+        Los postulantes admisibles se ordenan por <strong>tramo RSH</strong>{' '}
+        ascendente (menor tramo, mayor vulnerabilidad), según el tramo
+        asignado en el certificado del Registro Social de Hogares. Quienes
+        comparten el mismo tramo se consideran empatados en RSH.
       </>
     ),
   },
@@ -32,8 +32,8 @@ const RULES: { title: string; body: ReactNode }[] = [
     title: 'Desempate por rol e impacto en el Grupo',
     body: (
       <>
-        Dentro de cada balde: <strong>Responsable de Grupo</strong>, Asistente
-        de Grupo, Responsable de Unidad y otros cargos. A igual cargo, gana el
+        A igual tramo RSH: <strong>Responsable de Grupo</strong>, Asistente de
+        Grupo, Responsable de Unidad y otros cargos. A igual cargo, gana el
         Grupo con menor <strong>ratio Nivel Medio / NNJ</strong>. Si la
         diferencia de ratios es menor al umbral, se declara un{' '}
         <strong>empate técnico</strong>.
@@ -105,12 +105,6 @@ export function RulesDialog({
   }, [open]);
 
   const rows = [
-    {
-      label: 'Tolerancia de empate RSH',
-      rule: '2 pp',
-      current: `${formatDecimal(params.tolerance, 1)} pp`,
-      changed: params.tolerance !== DEFAULT_PARAMS.tolerance,
-    },
     {
       label: 'Diferencia relativa máxima',
       rule: '100%',

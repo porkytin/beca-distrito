@@ -192,7 +192,8 @@ export function ReportSlide({
                 Curva <b>{CURVE_META[params.curve].label}</b>
               </span>
               <span>
-                Baldes <b>{formatNumber(simulation.buckets.length)}</b>
+                Empates técnicos{' '}
+                <b>{formatNumber(allocation.tieGroups.length)}</b>
               </span>
             </div>
           </div>

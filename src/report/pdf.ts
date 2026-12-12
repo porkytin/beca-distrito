@@ -346,7 +346,6 @@ export function buildReport({
   const leftX = margin;
   const rightX = margin + colWidth + 28;
   const paramsLeft: [string, string][] = [
-    ['Tolerancia RSH', `${formatDecimal(params.tolerance, 1)} pp`],
     ['Diferencia relativa máxima', formatPercent(params.maxDiff, 0)],
     ['Tendencia de la curva', CURVE_META[params.curve].label],
   ];
@@ -421,8 +420,8 @@ export function buildReport({
   doc.setTextColor(MUTED);
   const note = doc.splitTextToSize(
     mode === 'calculation'
-      ? 'Los datos fueron ingresados por la Comisión de Becas y se procesaron localmente en el navegador. El percentil RSH se interpreta de 0 a 100, donde un valor menor representa mayor vulnerabilidad socioeconómica. Los montos se expresan en pesos chilenos (CLP). Este documento no constituye por sí solo una adjudicación oficial.'
-      : 'Los datos de este informe son ficticios y se generaron localmente para revisar el mecanismo. El percentil RSH se interpreta de 0 a 100, donde un valor menor representa mayor vulnerabilidad socioeconómica. Los montos se expresan en pesos chilenos (CLP).',
+      ? 'Los datos fueron ingresados por la Comisión de Becas y se procesaron localmente en el navegador. El tramo RSH se indica por su valor de corte, de 0 a 100, donde un valor menor representa mayor vulnerabilidad socioeconómica. Los montos se expresan en pesos chilenos (CLP). Este documento no constituye por sí solo una adjudicación oficial.'
+      : 'Los datos de este informe son ficticios y se generaron localmente para revisar el mecanismo. El tramo RSH se indica por su valor de corte, de 0 a 100, donde un valor menor representa mayor vulnerabilidad socioeconómica. Los montos se expresan en pesos chilenos (CLP).',
     contentWidth,
   );
   doc.text(note, margin, 578);
@@ -451,7 +450,7 @@ export function buildReport({
         'Postulante',
         'Grupo',
         'Cargo',
-        'RSH',
+        'Tramo RSH',
         'Ratio',
         'Empate',
         'Monto',
@@ -623,7 +622,7 @@ export function buildReport({
   doc.setFontSize(7.2);
   doc.setTextColor(MUTED);
   const methodology = doc.splitTextToSize(
-    'El ranking se construye primero agrupando por percentil RSH dentro de la tolerancia configurada. Dentro de cada balde se ordena por cargo, luego por el ratio de Nivel Medio por NNJ del Grupo y, si la diferencia es menor al umbral, se declara empate técnico. La asignación reparte el fondo según la curva y la diferencia relativa máxima; los empates técnicos reciben exactamente el mismo monto. Este documento no constituye una adjudicación oficial.',
+    'El ranking ordena primero por tramo RSH ascendente, según el tramo asignado en el certificado del Registro Social de Hogares. Quienes comparten el mismo tramo se consideran empatados en ese criterio y se ordenan por cargo, luego por el ratio de Nivel Medio por NNJ del Grupo; si la diferencia de ratios es menor al umbral, se declara empate técnico. La asignación reparte el fondo según la curva y la diferencia relativa máxima; los empates técnicos reciben exactamente el mismo monto. Este documento no constituye una adjudicación oficial.',
     contentWidth,
   );
   doc.text(methodology, margin, noteY + 14);

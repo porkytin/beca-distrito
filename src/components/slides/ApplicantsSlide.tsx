@@ -51,8 +51,8 @@ export function ApplicantsSlide({
     <div className="slide-inner">
       <SlideHeading
         eyebrow="Simulación · Postulaciones"
-        title="Postulaciones y percentil RSH"
-        lede="Cada postulante tiene un percentil del Registro Social de Hogares y un cargo vigente. El percentil RSH se interpreta de 0 a 100: un valor menor corresponde a mayor vulnerabilidad socioeconómica."
+        title="Postulaciones y tramo RSH"
+        lede="Cada postulante tiene un tramo del Registro Social de Hogares, según su certificado, y un cargo vigente. El tramo se indica por su valor de corte, de 0 a 100: un valor menor corresponde a mayor vulnerabilidad socioeconómica, y quienes comparten tramo se consideran empatados en ese criterio."
       />
 
       <div className="data-layout">
@@ -64,8 +64,8 @@ export function ApplicantsSlide({
           >
             <div className="control-stack">
               <RangePair
-                label="Percentil RSH"
-                hint="0 = mayor vulnerabilidad · 100 = menor vulnerabilidad"
+                label="Tramo RSH"
+                hint="Valor de corte del tramo según el certificado RSH · 0 = mayor vulnerabilidad"
               >
                 <NumberField
                   compact
@@ -97,7 +97,7 @@ export function ApplicantsSlide({
                 format={(value) =>
                   value === 0 ? 'Uniforme' : formatPercent(value)
                 }
-                hint="Sesga los percentiles hacia el extremo más vulnerable."
+                hint="Sesga los valores hacia los tramos de mayor vulnerabilidad."
               />
 
               <div className="weight-block">
@@ -229,7 +229,7 @@ export function ApplicantsSlide({
                       <th>Postulante</th>
                       <th>Grupo</th>
                       <th>Cargo</th>
-                      <th className="num">RSH</th>
+                      <th className="num">Tramo RSH</th>
                       <th className="num">Ratio del Grupo</th>
                     </tr>
                   </thead>

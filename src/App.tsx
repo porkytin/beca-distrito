@@ -7,7 +7,6 @@ import { ApplicantsSlide } from './components/slides/ApplicantsSlide';
 import { FundSlide } from './components/slides/FundSlide';
 import { RegularitySlide } from './components/slides/RegularitySlide';
 import { ParametersSlide } from './components/slides/ParametersSlide';
-import { BucketsSlide } from './components/slides/BucketsSlide';
 import { RankingSlide } from './components/slides/RankingSlide';
 import { AllocationSlide } from './components/slides/AllocationSlide';
 import { ReportSlide } from './components/slides/ReportSlide';
@@ -28,7 +27,6 @@ const SLIDES = [
   { label: 'Fondo', short: 'Fondo' },
   { label: 'Regularidad', short: 'Regularidad' },
   { label: 'Parámetros', short: 'Parámetros' },
-  { label: 'Baldes', short: 'Baldes' },
   { label: 'Ranking', short: 'Ranking' },
   { label: 'Asignación', short: 'Asignación' },
   { label: 'Reporte', short: 'Reporte' },
@@ -360,21 +358,13 @@ export default function App() {
         );
       case 6:
         return (
-          <BucketsSlide
-            simulation={simulation}
-            groups={groups}
-            tolerance={params.tolerance}
-          />
-        );
-      case 7:
-        return (
           <RankingSlide
             simulation={simulation}
             groups={groups}
             params={params}
           />
         );
-      case 8:
+      case 7:
         return (
           <AllocationSlide
             simulation={simulation}
@@ -382,7 +372,7 @@ export default function App() {
             params={params}
           />
         );
-      case 9:
+      case 8:
         return (
           <ReportSlide
             simulation={simulation}

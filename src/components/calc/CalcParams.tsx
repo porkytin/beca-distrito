@@ -98,17 +98,6 @@ export function CalcParams({
         <Panel title="Mecanismo" icon="sliders">
           <div className="control-stack">
             <RangeField
-              label="Tolerancia de empate RSH"
-              value={params.tolerance}
-              min={0}
-              max={10}
-              step={0.5}
-              onChange={(value) => updateParams({ tolerance: value })}
-              format={(value) => `${formatDecimal(value, 1)} pp RSH`}
-              hint="Ancho del balde de vulnerabilidad. Dentro de él, los postulantes se consideran empatados en RSH."
-            />
-
-            <RangeField
               label="Diferencia relativa máxima"
               value={params.maxDiff}
               min={0}
@@ -218,10 +207,10 @@ export function CalcParams({
             icon="users"
           />
           <Stat
-            label="Baldes RSH"
-            value={simulation.buckets.length}
-            hint={`Tolerancia de ${formatDecimal(params.tolerance, 1)} pp`}
-            icon="layers"
+            label="Empates técnicos"
+            value={allocation.tieGroups.length}
+            hint={`Umbral de ratio ${formatDecimal(params.minRatioDiff, 3)}`}
+            icon="equal"
           />
           <Stat
             label="Monto asignado"
@@ -237,9 +226,9 @@ export function CalcParams({
         </div>
 
         <InfoNote icon="info">
-          Los parámetros no modifican la dotación de los Grupos ni la nómina de
-          postulaciones. Solo cambian la agrupación, el desempate y la forma de
-          repartir el fondo.
+          Los parámetros no modifican la dotación de los Grupos, la nómina de
+          postulaciones ni el tramo RSH informado en el certificado. Solo
+          cambian el desempate y la forma de repartir el fondo.
         </InfoNote>
       </div>
     </div>

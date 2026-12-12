@@ -27,7 +27,7 @@ gradients, glow effects or selling visuals.
 ## Structure
 
 - `src/domain/` — pure engine: seeded generation, manual data normalization,
-  ranking, buckets, ties, allocation curves, formatting, defaults.
+  ranking, ties, allocation curves, formatting, defaults.
 - `src/components/slides/` — one component per simulation section.
 - `src/components/calc/` — calculation workspace: data editor, parameters and
   results.
@@ -45,8 +45,10 @@ gradients, glow effects or selling visuals.
 The domain logic follows `Sistema_de_becas_distritales.md`:
 
 - Only applicants from regular Groups are admissible.
-- Percentile RSH ascending (lower = more vulnerable) creates RSH buckets.
-- Within a bucket: role priority, then lower Nivel Medio / NNJ ratio.
+- RSH tramo ascending (lower = more vulnerable), using the tramo assigned in
+  the household's RSH certificate. Applicants sharing a tramo are tied on
+  that criterion.
+- Within the same tramo: role priority, then lower Nivel Medio / NNJ ratio.
 - Ratio differences below the configured threshold produce a technical tie.
 - The fund is distributed with the selected curve; no one receives more than the
   course cost; ties receive exactly the same amount.

@@ -12,6 +12,14 @@ import { clamp, mulberry32, randomInt } from './random';
 
 const GROUP_COUNT = 10;
 
+// En los datos de ejemplo, el tramo RSH se asigna por deciles. El cálculo y
+// el ranking no dependen de esta grilla: usan el tramo informado tal cual.
+const RSH_TRAMO_CUTS = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+
+function tramoRsh(value: number): number {
+  return RSH_TRAMO_CUTS.find((cut) => value <= cut) ?? 100;
+}
+
 function pickWeightedRole(
   next: () => number,
   weights: RoleWeights,
@@ -85,18 +93,18 @@ export function generateDataset(config: RandomConfig): Dataset {
       const role = pickWeightedRole(next, config.roleWeights, usedRoles);
       usedRoles.add(role);
 
-      // La concentración empuja la muestra hacia los percentiles bajos,
-      // que representan la mayor vulnerabilidad socioeconómica.
+      // La concentración empuja la muestra hacia los tramos de mayor
+      // vulnerabilidad. El valor generado se asigna al tramo RSH
+      // correspondiente, indicado por su valor de corte.
       const uniform = next();
       const exponent = 1 + clamp(config.rshConcentration, 0, 100) / 33.33;
       const biased = Math.pow(uniform, exponent);
-      const rsh = Math.round(
-        clamp(
-          config.rshMin + biased * (config.rshMax - config.rshMin),
-          0,
-          100,
-        ),
+      const sampled = clamp(
+        config.rshMin + biased * (config.rshMax - config.rshMin),
+        0,
+        100,
       );
+      const rsh = clamp(tramoRsh(sampled), config.rshMin, config.rshMax);
 
       applicants.push({
         id: `P-${String(applicantNumber).padStart(2, '0')}`,

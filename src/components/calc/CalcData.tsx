@@ -258,8 +258,8 @@ export function CalcData({ groups, applicants, actions }: CalcDataProps) {
           </EmptyState>
         ) : applicants.length === 0 ? (
           <EmptyState title="No hay postulaciones" icon="users">
-            Agrega las personas que postulan a la beca con su cargo y percentil
-            RSH.
+            Agrega las personas que postulan a la beca con su cargo y tramo RSH
+            según el certificado.
           </EmptyState>
         ) : (
           <div className="table-scroll">
@@ -269,7 +269,7 @@ export function CalcData({ groups, applicants, actions }: CalcDataProps) {
                   <th>Postulante</th>
                   <th>Grupo</th>
                   <th>Cargo</th>
-                  <th className="num">RSH</th>
+                  <th className="num">Tramo RSH</th>
                   <th>Estado</th>
                   <th aria-label="Acciones" />
                 </tr>
@@ -339,7 +339,7 @@ export function CalcData({ groups, applicants, actions }: CalcDataProps) {
                       </td>
                       <td className="num">
                         <InlineNumber
-                          label={`RSH de ${applicant.label}`}
+                          label={`Tramo RSH de ${applicant.label}`}
                           value={applicant.rsh}
                           min={0}
                           max={100}
@@ -397,7 +397,9 @@ export function CalcData({ groups, applicants, actions }: CalcDataProps) {
             Agregar postulación
           </button>
           <span className="panel-note">
-            Las postulaciones de Grupos irregulares se excluyen del cálculo.
+            Ingresa el valor de corte del tramo RSH indicado en el certificado;
+            un valor menor corresponde a mayor vulnerabilidad. Las
+            postulaciones de Grupos irregulares se excluyen del cálculo.
           </span>
         </div>
       </Panel>

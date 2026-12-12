@@ -16,7 +16,7 @@ page.on('console', (message) => {
 });
 page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`));
 
-for (let index = 0; index <= 9; index += 1) {
+for (let index = 0; index <= 8; index += 1) {
   await page.goto(`http://localhost:5173/#simulacion/${index}`, {
     waitUntil: 'domcontentloaded',
   });
@@ -55,7 +55,7 @@ const switchAfter = await page.locator('.group-state-card').first().getAttribute
 await page.screenshot({ path: `${outDir}/interaction-regularity.png` });
 
 // Descarga del PDF.
-await page.goto('http://localhost:5173/#simulacion/9', {
+await page.goto('http://localhost:5173/#simulacion/8', {
   waitUntil: 'domcontentloaded',
 });
 await page.waitForTimeout(900);
@@ -105,7 +105,7 @@ const calcPdfSize = fs.statSync(`${outDir}/calculo.pdf`).size;
 
 // Vista móvil.
 const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } });
-for (const index of [0, 1, 3, 5, 8, 9]) {
+for (const index of [0, 1, 3, 5, 7, 8]) {
   await mobile.goto(`http://localhost:5173/#simulacion/${index}`, {
     waitUntil: 'domcontentloaded',
   });

@@ -1,52 +1,48 @@
 import {
   ROLES,
   type Applicant,
-  type Bucket,
   type RankedApplicant,
   type RankingResult,
 } from './types';
 
 /**
- * Primer ordenamiento: baldes de vulnerabilidad según percentil RSH.
- * Luego, dentro de cada balde: cargo, necesidad formativa del Grupo y empate técnico.
+ * Ordenamiento del ranking:
  *
- * El percentil RSH se interpreta de 0 a 100, donde un valor menor representa
- * mayor vulnerabilidad socioeconómica.
+ * 1. Tramo RSH ascendente (un valor menor representa mayor
+ *    vulnerabilidad socioeconómica). Quienes comparten tramo se
+ *    consideran empatados en este criterio.
+ * 2. A igual tramo: cargo vigente, en el orden de ROLES.
+ * 3. A igual tramo y cargo: menor ratio Nivel Medio / NNJ del Grupo.
+ *    Si la diferencia con el ratio anterior es menor al umbral, se
+ *    mantiene el empate técnico y ambas personas reciben el mismo monto.
+ *
+ * El campo `rsh` de cada postulante corresponde al tramo asignado por el
+ * Registro Social de Hogares, indicado por su valor de corte.
  */
 export function buildRanking(
   applicants: Applicant[],
-  tolerance: number,
   minRatioDiff: number,
 ): RankingResult {
   if (applicants.length === 0) {
-    return { ranked: [], buckets: [] };
+    return { ranked: [] };
   }
 
-  const width = Math.max(0, tolerance);
   const ratioThreshold = Math.max(minRatioDiff, 1e-9);
 
-  const sorted = [...applicants].sort(
-    (a, b) => a.rsh - b.rsh || a.id.localeCompare(b.id),
-  );
-
-  const rawBuckets: Applicant[][] = [];
-  for (const applicant of sorted) {
-    const current = rawBuckets[rawBuckets.length - 1];
-    if (!current) {
-      rawBuckets.push([applicant]);
-      continue;
-    }
-    const start = current[0].rsh;
-    if (applicant.rsh === start || applicant.rsh - start < width) {
-      current.push(applicant);
-    } else {
-      rawBuckets.push([applicant]);
-    }
+  // Agrupa solo por el tramo RSH informado en el certificado: los valores
+  // iguales comparten tramo y se desempatan por los criterios siguientes.
+  const byTramo = new Map<number, Applicant[]>();
+  for (const applicant of applicants) {
+    const members = byTramo.get(applicant.rsh) ?? [];
+    members.push(applicant);
+    byTramo.set(applicant.rsh, members);
   }
 
   const ordered: RankedApplicant[] = [];
 
-  rawBuckets.forEach((members, bucketIndex) => {
+  for (const tramo of [...byTramo.keys()].sort((a, b) => a - b)) {
+    const members = byTramo.get(tramo) ?? [];
+
     for (const role of ROLES) {
       const sameRole = members
         .filter((applicant) => applicant.role === role)
@@ -62,7 +58,7 @@ export function buildRanking(
         if (cluster.length === 0) return;
         const tieId =
           cluster.length > 1
-            ? `tie-${bucketIndex}-${role}-${clusterIndex}`
+            ? `tie-${tramo}-${role}-${clusterIndex}`
             : null;
 
         if (tieId) {
@@ -74,7 +70,6 @@ export function buildRanking(
           ordered.push({
             applicant,
             position: 0,
-            bucketIndex,
             tieId,
             tieSize: cluster.length,
           });
@@ -98,25 +93,12 @@ export function buildRanking(
       }
       flush();
     }
-  });
+  }
 
   const ranked = ordered.map((item, index) => ({
     ...item,
     position: index + 1,
   }));
 
-  const buckets: Bucket[] = rawBuckets.map((members, index) => {
-    const bucketMembers = ranked.filter(
-      (member) => member.bucketIndex === index,
-    );
-    return {
-      index: index + 1,
-      start: Math.min(...members.map((member) => member.rsh)),
-      end: Math.max(...members.map((member) => member.rsh)),
-      members: bucketMembers,
-      hasTie: bucketMembers.some((member) => member.tieId !== null),
-    };
-  });
-
-  return { ranked, buckets };
+  return { ranked };
 }

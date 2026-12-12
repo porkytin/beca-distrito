@@ -30,7 +30,6 @@ export function normalizeParams(
   return {
     budget: Math.max(0, Math.round(params.budget)),
     courseCost: Math.max(0, Math.round(params.courseCost)),
-    tolerance: clamp(params.tolerance, 0, 20),
     maxDiff: clamp(params.maxDiff, 0, 500),
     minRatioDiff: clamp(params.minRatioDiff, 0, 1),
     curve: CURVES.includes(params.curve) ? params.curve : DEFAULT_PARAMS.curve,
@@ -140,11 +139,6 @@ function readParams(value: unknown): SimulationParams {
     courseCost: Math.max(
       0,
       Math.round(finiteNumber(source.courseCost) ?? DEFAULT_PARAMS.courseCost),
-    ),
-    tolerance: clamp(
-      finiteNumber(source.tolerance) ?? DEFAULT_PARAMS.tolerance,
-      0,
-      20,
     ),
     maxDiff: clamp(
       finiteNumber(source.maxDiff) ?? DEFAULT_PARAMS.maxDiff,

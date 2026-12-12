@@ -37,7 +37,7 @@ export function ParametersSlide({
       <SlideHeading
         eyebrow="Simulación · Parámetros del modelo"
         title="Las reglas finas del mecanismo"
-        lede="La Comisión de Becas propone estos cuatro parámetros y la Asamblea los ratifica. Cambiarlos no altera los datos: altera cómo se agrupan, desempatan y reparten los mismos postulantes."
+        lede="La Comisión de Becas propone estos tres parámetros y la Asamblea los ratifica. Cambiarlos no altera los datos: altera cómo se desempatan y reparten los mismos postulantes."
         meta={
           <TypePill tone="neutral">
             <Icon name="check" size={14} />
@@ -50,17 +50,6 @@ export function ParametersSlide({
         <div className="params-controls">
           <Panel title="Parámetros ajustables" icon="sliders">
             <div className="control-stack">
-              <RangeField
-                label="Tolerancia de empate socioeconómico"
-                value={params.tolerance}
-                min={0}
-                max={10}
-                step={0.5}
-                onChange={(value) => updateParams({ tolerance: value })}
-                format={(value) => `${formatDecimal(value, 1)} pp RSH`}
-                hint="Ancho del balde de vulnerabilidad. Dentro de él, los postulantes se consideran empatados en RSH."
-              />
-
               <RangeField
                 label="Diferencia relativa máxima"
                 value={params.maxDiff}
@@ -157,10 +146,10 @@ export function ParametersSlide({
 
           <div className="params-side-stats">
             <Stat
-              label="Baldes RSH"
-              value={simulation.buckets.length}
-              hint={`Tolerancia de ${formatDecimal(params.tolerance, 1)} pp`}
-              icon="layers"
+              label="Empates técnicos"
+              value={simulation.allocation.tieGroups.length}
+              hint={`Umbral de ratio ${formatDecimal(params.minRatioDiff, 3)}`}
+              icon="equal"
             />
             <Stat
               label="Brecha real"
@@ -193,8 +182,9 @@ export function ParametersSlide({
 
           <InfoNote icon="info">
             Los parámetros no cambian el fondo ni los datos: solo la forma en
-            que se ordena y reparte. Prueba mover la tolerancia para fusionar
-            baldes o cambiar la curva para redistribuir los montos.
+            que se desempata y se reparte. Prueba cambiar la curva para
+            redistribuir los montos o mover el umbral de ratio para modificar
+            los empates técnicos.
           </InfoNote>
         </div>
       </div>

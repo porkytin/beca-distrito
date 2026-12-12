@@ -123,7 +123,6 @@ export interface Dataset {
 }
 
 export interface SimulationParams {
-  tolerance: number;
   maxDiff: number;
   curve: CurveType;
   minRatioDiff: number;
@@ -134,22 +133,12 @@ export interface SimulationParams {
 export interface RankedApplicant {
   applicant: Applicant;
   position: number;
-  bucketIndex: number;
   tieId: string | null;
   tieSize: number;
 }
 
-export interface Bucket {
-  index: number;
-  start: number;
-  end: number;
-  members: RankedApplicant[];
-  hasTie: boolean;
-}
-
 export interface RankingResult {
   ranked: RankedApplicant[];
-  buckets: Bucket[];
 }
 
 export interface TieGroupResult {

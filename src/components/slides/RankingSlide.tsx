@@ -57,14 +57,28 @@ export function RankingSlide({
   return (
     <div className="slide-inner">
       <SlideHeading
-        eyebrow="Simulación · Segundo ordenamiento"
-        title="Cargo, impacto en el Grupo y empates"
-        lede="Dentro de cada balde socioeconómico, el orden se define por el cargo vigente. Si dos personas tienen el mismo cargo, se prioriza a quien pertenece al Grupo con menor ratio de Nivel Medio por NNJ. Si la diferencia es mínima, el empate se mantiene y recibirán el mismo monto."
+        eyebrow="Simulación · Ordenamiento"
+        title="Tramo RSH, cargo e impacto en el Grupo"
+        lede="El orden parte por el tramo RSH asignado en el certificado: un tramo menor corresponde a mayor vulnerabilidad. Quienes comparten tramo se consideran empatados en ese criterio y se ordenan por el cargo vigente. Si dos personas tienen el mismo cargo, se prioriza a quien pertenece al Grupo con menor ratio de Nivel Medio por NNJ. Si la diferencia es mínima, el empate se mantiene y recibirán el mismo monto."
       />
 
       <div className="rank-rules">
         <div className="rank-rule card">
           <span className="rule-number">1</span>
+          <div>
+            <strong>Tramo RSH</strong>
+            <p>
+              Menor tramo, mayor vulnerabilidad socioeconómica. Quienes
+              comparten el mismo tramo se consideran empatados en este
+              criterio.
+            </p>
+            <span className="rule-threshold">
+              Valor de corte según el certificado RSH
+            </span>
+          </div>
+        </div>
+        <div className="rank-rule card">
+          <span className="rule-number">2</span>
           <div>
             <strong>Cargo vigente</strong>
             <div className="priority-ladder">
@@ -84,7 +98,7 @@ export function RankingSlide({
           </div>
         </div>
         <div className="rank-rule card">
-          <span className="rule-number">2</span>
+          <span className="rule-number">3</span>
           <div>
             <strong>Necesidad formativa</strong>
             <p>
@@ -97,7 +111,7 @@ export function RankingSlide({
           </div>
         </div>
         <div className="rank-rule card">
-          <span className="rule-number">3</span>
+          <span className="rule-number">4</span>
           <div>
             <strong>Empate técnico</strong>
             <p>
@@ -121,8 +135,6 @@ export function RankingSlide({
           <span className="panel-note">
             {formatNumber(simulation.ranked.length)}{' '}
             {simulation.ranked.length === 1 ? 'postulante' : 'postulantes'} ·{' '}
-            {formatNumber(simulation.buckets.length)}{' '}
-            {simulation.buckets.length === 1 ? 'balde' : 'baldes'} ·{' '}
             {formatNumber(tieCount)}{' '}
             {tieCount === 1 ? 'empate técnico' : 'empates técnicos'}
           </span>
@@ -141,7 +153,7 @@ export function RankingSlide({
                   <th className="rank-col">Puesto</th>
                   <th>Postulante</th>
                   <th>Grupo</th>
-                  <th>Balde RSH</th>
+                  <th>Tramo RSH</th>
                   <th>Cargo</th>
                   <th>Ratio del Grupo</th>
                   <th>Resultado</th>
@@ -178,12 +190,7 @@ export function RankingSlide({
                         </span>
                       </td>
                       <td>
-                        <span className="bucket-cell">
-                          <span className="bucket-tag">
-                            B{member.bucketIndex + 1}
-                          </span>
-                          <span className="rsh-value">{member.applicant.rsh}</span>
-                        </span>
+                        <span className="rsh-value">{member.applicant.rsh}</span>
                       </td>
                       <td>
                         <RolePill role={member.applicant.role} />

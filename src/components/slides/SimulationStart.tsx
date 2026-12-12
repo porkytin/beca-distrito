@@ -2,8 +2,8 @@ import { Icon } from '../Icon';
 import { InfoNote, Panel } from '../ui';
 import {
   formatCLP,
-  formatDecimal,
   formatNumber,
+  formatPercent,
 } from '../../domain/format';
 import {
   CURVE_META,
@@ -75,8 +75,8 @@ export function SimulationStart({
               <dd>{formatCLP(params.courseCost)}</dd>
             </div>
             <div>
-              <dt>Tolerancia RSH</dt>
-              <dd>{formatDecimal(params.tolerance, 1)} pp</dd>
+              <dt>Diferencia máxima</dt>
+              <dd>{formatPercent(params.maxDiff, 0)}</dd>
             </div>
             <div>
               <dt>Curva</dt>
@@ -94,7 +94,6 @@ export function SimulationStart({
           <li>Fondo y costo</li>
           <li>Regularidad</li>
           <li>Parámetros</li>
-          <li>Baldes</li>
           <li>Ranking</li>
           <li>Asignación</li>
           <li>Informe</li>

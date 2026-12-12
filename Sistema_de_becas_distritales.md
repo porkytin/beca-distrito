@@ -85,14 +85,13 @@ En coherencia con el Principio 4, **solo podrán postular a nuevos beneficiarios
 La aplicación de este mecanismo corresponde a la **Comisión de Becas**, sobre la base de los datos consolidados por el Equipo Distrital.
 
 #### 3.1. Parámetros ajustables del modelo
-El modelo matemático de priorización y asignación opera sobre cuatro parámetros configurables. Su propuesta corresponde exclusivamente a la **Comisión de Becas** y su vigencia requiere ratificación de la **Asamblea de Distrito**:
+El modelo matemático de priorización y asignación opera sobre tres parámetros configurables. Su propuesta corresponde exclusivamente a la **Comisión de Becas** y su vigencia requiere ratificación de la **Asamblea de Distrito**:
 
 | # | Parámetro | Valor propuesto por la Comisión | Descripción |
 | :--- | :--- | :--- | :--- |
-| **1** | **Tolerancia de empate en situación económica** | `2%` (puntos porcentuales de RSH) | Ancho del tramo ("balde") de vulnerabilidad dentro del cual se considera que dos postulantes tienen una situación socioeconómica equivalente. |
-| **2** | **Diferencia relativa máxima entre el primer y el último beneficiario** | `100%` | Límite máximo de brecha entre la beca más alta y la más baja otorgada. *(Ej.: Un 100% implica que el primer lugar del ranking recibirá, como máximo, el doble de monto que el último lugar).* |
-| **3** | **Tendencia de la curva de asignación** | `Lineal` | Forma en que decrece el monto asignado desde el primer al último lugar del ranking cuando el fondo total no alcanza para cubrir el 100% de lo solicitado. |
-| **4** | **Diferencia mínima de ratio Nivel Medio por NNJ** | `0,05` (1 Nivel Medio cada 20 NNJ) | Umbral mínimo de diferencia entre el ratio *(Dirigentes con Nivel Medio / NNJ)* de dos Grupos para considerar que uno tiene mayor necesidad formativa que otro. Diferencias menores a este umbral se consideran empate. |
+| **1** | **Diferencia relativa máxima entre el primer y el último beneficiario** | `100%` | Límite máximo de brecha entre la beca más alta y la más baja otorgada. *(Ej.: Un 100% implica que el primer lugar del ranking recibirá, como máximo, el doble de monto que el último lugar).* |
+| **2** | **Tendencia de la curva de asignación** | `Lineal` | Forma en que decrece el monto asignado desde el primer al último lugar del ranking cuando el fondo total no alcanza para cubrir el 100% de lo solicitado. |
+| **3** | **Diferencia mínima de ratio Nivel Medio por NNJ** | `0,05` (1 Nivel Medio cada 20 NNJ) | Umbral mínimo de diferencia entre el ratio *(Dirigentes con Nivel Medio / NNJ)* de dos Grupos para considerar que uno tiene mayor necesidad formativa que otro. Diferencias menores a este umbral se consideran empate. |
 
 Los valores indicados corresponden a la propuesta vigente de la Comisión de Becas. Cualquier modificación debe ser propuesta por la Comisión y ratificada por la Asamblea de Distrito antes de aplicarse en el proceso del año.
 
@@ -100,31 +99,27 @@ Los valores indicados corresponden a la propuesta vigente de la Comisión de Bec
 
 1. **Datos de entrada:**
    El Equipo Distrital consolida y entrega a la Comisión de Becas, por cada postulante admisible (perteneciente a un Grupo en situación regular):
-   * Su tramo o percentil socioeconómico según Certificado del **Registro Social de Hogares (RSH)**.
+   * Su tramo socioeconómico según el Certificado del **Registro Social de Hogares (RSH)**, indicado por su valor de corte.
    * Su **cargo vigente** en el Grupo.
    * El **ratio de Nivel Medio por NNJ** de su Grupo, calculado como:
      $$\text{Ratio del Grupo} = \frac{\text{N° de Guiadoras y Dirigentes con Nivel Medio en el Grupo}}{\text{N° total de NNJ del Grupo}}$$
 
-2. **Primer ordenamiento (Agrupación por vulnerabilidad socioeconómica - "Baldes"):**
-   * Se identifica al postulante con mayor vulnerabilidad según su percentil en el RSH, quien encabeza el primer tramo.
-   * A partir del percentil de este primer postulante, se construyen intervalos o **"baldes"** cuyo ancho corresponde al parámetro **"Tolerancia de empate en situación económica"** (por ejemplo, tramos de 2 puntos porcentuales).
-   * Todos los postulantes que caigan dentro de un mismo "balde" se consideran inicialmente empatados en su nivel socioeconómico.
+2. **Ordenamiento de los postulantes:**
+   Los postulantes admisibles se ordenan aplicando sucesivamente los siguientes criterios de prioridad:
+   1. **Tramo RSH:** se ordena por el tramo asignado en el Certificado del Registro Social de Hogares, indicado por su valor de corte, de menor a mayor (un tramo menor corresponde a mayor vulnerabilidad socioeconómica). Quienes comparten el mismo tramo se consideran empatados en este criterio.
+   2. Postulantes que ejercen como **Responsables de Grupo**.
+   3. Postulantes que ejercen como **Asistentes de Grupo**.
+   4. Postulantes que ejercen como **Responsables de Unidad**.
+   5. Postulantes con otros cargos (ej. Asistentes de Unidad).
+   6. **Necesidad formativa del Grupo:** En caso de igualdad de tramo y de cargo, se prioriza al postulante cuyo Grupo tenga el **menor ratio de Nivel Medio por NNJ** (es decir, mayor déficit relativo de adultos formados). Si la diferencia entre los ratios de los Grupos comparados es estrictamente menor al parámetro *"Diferencia mínima de ratio Nivel Medio por NNJ"*, el empate se mantiene y se declara un **Empate Técnico**.
+   7. **Empate Técnico:** Quienes persistan empatados tras todos los criterios anteriores se ubican en la lista final en orden alfabético solo para efectos de posición en la tabla, pero reciben el mismo monto financiero (ver etapa 4).
 
-3. **Segundo ordenamiento (Desempate por rol e impacto dentro de cada "Balde"):**
-   Dentro de cada balde socioeconómico, los postulantes se ordenan aplicando sucesivamente los siguientes criterios de prioridad:
-   1. Postulantes que ejercen como **Responsables de Grupo**.
-   2. Postulantes que ejercen como **Asistentes de Grupo**.
-   3. Postulantes que ejercen como **Responsables de Unidad**.
-   4. Postulantes con otros cargos (ej. Asistentes de Unidad).
-   5. **Necesidad formativa del Grupo:** En caso de igualdad de cargo dentro del mismo balde, se prioriza al postulante cuyo Grupo tenga el **menor ratio de Nivel Medio por NNJ** (es decir, mayor déficit relativo de adultos formados). Si la diferencia entre los ratios de los Grupos comparados es estrictamente menor al parámetro *"Diferencia mínima de ratio Nivel Medio por NNJ"*, el empate se mantiene y se declara un **Empate Técnico**.
-   6. **Empate Técnico:** Quienes persistan empatados tras todos los criterios anteriores se ubican en la lista final en orden alfabético solo para efectos de posición en la tabla, pero reciben el mismo monto financiero (ver etapa 5).
-
-4. **Asignación preliminar de fondos:**
+3. **Asignación preliminar de fondos:**
    * **Caso A (Fondos suficientes):** Si el presupuesto anual de becas alcanza para cubrir el costo total de todos los postulantes, se otorga el financiamiento completo (100%) a cada participante.
    * **Caso B (Fondos insuficientes):** Si el presupuesto no alcanza para cubrir el total, los fondos se distribuyen de forma decreciente según el orden del ranking final, siguiendo la **Tendencia de la curva de asignación** (ej. lineal) y respetando que la relación entre el monto asignado al primer lugar y al último lugar no supere el parámetro de **Diferencia relativa máxima**.
 
-5. **Micro-asignación por Empates Técnicos:**
-   * En caso de existir dos o más postulantes en condición de **Empate Técnico** (Etapa 3.6), se suman los montos preliminares que les habrían correspondido en sus posiciones correlativas del ranking y se dividen en partes iguales entre los involucrados, garantizando que **reciban exactamente el mismo monto de beca**.
+4. **Micro-asignación por Empates Técnicos:**
+   * En caso de existir dos o más postulantes en condición de **Empate Técnico** (etapa 2, criterio 7), se suman los montos preliminares que les habrían correspondido en sus posiciones correlativas del ranking y se dividen en partes iguales entre los involucrados, garantizando que **reciban exactamente el mismo monto de beca**.
 
 ---
 
@@ -142,7 +137,7 @@ Dado que las reglas de presupuesto (Paso 1) y de regularidad de los Grupos (Paso
 | **Fondo de becas aprobado en Asamblea ($)** | Cálculo de la variación porcentual año a año del fondo bruto. | Tesorería Distrital |
 | **N° total de inscritos del Distrito en Cursos Medios** *(con o sin beca)* | Cálculo de la "Beca mínima estimada" para la Asamblea del año siguiente. | Coordinador de Voluntarios de Distrito (CVD) |
 | **Monto total ejecutado y monto no ejecutado (remanente por falta de cupos)** | Traspaso de remanentes al presupuesto distrital del año siguiente. | Tesorería Distrital |
-| **Parámetros utilizados en el año** *(Tolerancia RSH, Dif. Máx., Curva, Umbral Ratio)* | Trazabilidad histórica de las simulaciones y adjudicaciones. | Comisión de Becas (informa) / Equipo Distrital (registra) |
+| **Parámetros utilizados en el año** *(Dif. Máx., Curva, Umbral Ratio)* | Trazabilidad histórica de las simulaciones y adjudicaciones. | Comisión de Becas (informa) / Equipo Distrital (registra) |
 
 ### 4.2. Registro Histórico de Beneficiarios y Seguimiento de Tutorías (Nominal)
 *Requerido para determinar la Regularidad de los Grupos en el Paso 2 y gestionar reintegros (crucial para evaluar la cohorte del $Año\ N-2$).*
@@ -151,7 +146,7 @@ Dado que las reglas de presupuesto (Paso 1) y de regularidad de los Grupos (Paso
 | :--- | :--- | :--- |
 | **Año de adjudicación de la beca** | Determinar cuándo se cumple el ciclo de revisión ($Año\ N-2$). | Comisión de Becas (informa) / Equipo Distrital (registra) |
 | **Nombre completo, RUT y Grupo Scout/Guía** | Identificación del beneficiario y asociación a su Grupo. | Responsable de Grupo / CVD |
-| **Cargo al postular y % RSH** | Respaldo de auditoría del ranking de ese año. | Responsable de Grupo / CVD |
+| **Cargo al postular y tramo RSH** | Respaldo de auditoría del ranking de ese año. | Responsable de Grupo / CVD |
 | **Monto de beca adjudicado y pagado ($)** | Determinar el monto exacto a devolver si el Grupo requiere hacer un reintegro por atraso. | Tesorería Distrital |
 | **Estado de realización del Curso Medio** *(Realizado en Zona / Realizado en otra Zona / No realizado por cupo)* | Liberar fondos al cierre del año y eximir de seguimiento de tutoría a quien no pudo tomar el curso por falta de cupos. | Responsable de Grupo -> CVD |
 | **Fecha de aprobación del Curso Medio** | Fecha de inicio del plazo de 1 año para aprobar la tutoría. | CVD |

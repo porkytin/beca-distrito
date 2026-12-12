@@ -3,7 +3,6 @@ import { buildRanking } from './ranking';
 import type {
   AllocationResult,
   Applicant,
-  Bucket,
   Group,
   GroupSummary,
   RankedApplicant,
@@ -16,7 +15,6 @@ export interface SimulationView {
   admissible: Applicant[];
   excluded: Applicant[];
   ranked: RankedApplicant[];
-  buckets: Bucket[];
   allocation: AllocationResult;
   summaries: GroupSummary[];
   totalNnj: number;
@@ -52,11 +50,7 @@ export function buildSimulation(
     (applicant) => !regularGroupIds.has(applicant.groupId),
   );
 
-  const ranking = buildRanking(
-    admissible,
-    params.tolerance,
-    params.minRatioDiff,
-  );
+  const ranking = buildRanking(admissible, params.minRatioDiff);
   const allocation = allocate(
     ranking.ranked,
     params.budget,
@@ -83,7 +77,6 @@ export function buildSimulation(
     admissible,
     excluded,
     ranked: ranking.ranked,
-    buckets: ranking.buckets,
     allocation,
     summaries,
     totalNnj,

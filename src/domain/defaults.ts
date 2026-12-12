@@ -8,8 +8,8 @@ export const DEFAULT_RANDOM: RandomConfig = {
   nivelMedioMax: 9,
   applicantsMin: 1,
   applicantsMax: 3,
-  rshMin: 5,
-  rshMax: 95,
+  rshMin: 10,
+  rshMax: 100,
   rshConcentration: 35,
   irregularChance: 15,
   roleWeights: {
@@ -21,7 +21,6 @@ export const DEFAULT_RANDOM: RandomConfig = {
 };
 
 export const DEFAULT_PARAMS: SimulationParams = {
-  tolerance: 2,
   maxDiff: 100,
   curve: 'lineal',
   minRatioDiff: 0.05,

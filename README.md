@@ -49,10 +49,10 @@ No requiere backend ni variables de entorno: todo se ejecuta en el navegador.
 Es la modalidad para el trabajo de la Comisión con datos reales del proceso.
 
 1. **Datos:** agrega los Grupos con su nombre, NNJ, Nivel Medio y regularidad; y
-   las postulaciones con nombre, Grupo, cargo y percentil RSH. El ratio
-   `Nivel Medio / NNJ` se calcula automáticamente.
-2. **Parámetros:** define el fondo anual, el costo del Curso Medio, la tolerancia
-   de empate RSH, la diferencia relativa máxima, el umbral de ratio y la curva.
+   las postulaciones con nombre, Grupo, cargo y tramo RSH según el certificado.
+   El ratio `Nivel Medio / NNJ` se calcula automáticamente.
+2. **Parámetros:** define el fondo anual, el costo del Curso Medio, la
+   diferencia relativa máxima, el umbral de ratio y la curva.
 3. **Resultado:** revisa el ranking, los empates técnicos, la asignación por
    persona y por Grupo, y descarga el informe en PDF o la nómina en CSV.
 
@@ -70,12 +70,11 @@ debe ser revisada y aplicada por la Comisión conforme al reglamento.
 | --- | --- |
 | Resumen | Semilla, dotación, parámetros y alcance del recorrido |
 | Grupos | Generación de 10 Grupos y su dotación (NNJ y Nivel Medio) |
-| Postulaciones | Postulantes, cargo, percentil RSH y distribución socioeconómica |
+| Postulaciones | Postulantes, cargo, tramo RSH y distribución socioeconómica |
 | Fondo | Presupuesto anual y costo del Curso Medio; caso A/B |
 | Regularidad | Grupos regulares e irregulares; filtro de admisibilidad |
-| Parámetros | Tolerancia RSH, diferencia máxima, curva y umbral de ratio |
-| Baldes | Primer ordenamiento por vulnerabilidad socioeconómica |
-| Ranking | Desempate por cargo, necesidad formativa y empate técnico |
+| Parámetros | Diferencia máxima, curva y umbral de ratio |
+| Ranking | Ordenamiento por tramo RSH, cargo, necesidad formativa y empate técnico |
 | Asignación | Montos por puesto, brecha real y reparto por Grupo |
 | Informe | Descarga del PDF con todo el escenario |
 
@@ -83,11 +82,11 @@ Se puede navegar con los botones, con las flechas del teclado o con las
 secciones de la barra inferior. Cada modalidad tiene un hash propio:
 
 - `#calculo/datos`, `#calculo/parametros`, `#calculo/resultado`
-- `#simulacion/0` … `#simulacion/9`
+- `#simulacion/0` … `#simulacion/8`
 
 El botón **Reglas** de la barra superior abre un resumen del reglamento:
-admisibilidad, baldes, desempate, reparto, actores y la comparación entre los
-parámetros vigentes y los ajustados en la modalidad actual.
+admisibilidad, ordenamiento, desempate, reparto, actores y la comparación entre
+los parámetros vigentes y los ajustados en la modalidad actual.
 
 ## Aleatoriedad ajustable
 
@@ -96,7 +95,7 @@ La semilla hace que un escenario sea reproducible. Además se pueden ajustar:
 - Rango de NNJ por Grupo.
 - Rango de Guiadoras/Dirigentes con Nivel Medio.
 - Cantidad de postulaciones por Grupo.
-- Rango y concentración del percentil RSH.
+- Rango y concentración del tramo RSH.
 - Peso relativo de cada cargo al postular.
 - Probabilidad de Grupos irregulares y estado manual de cada Grupo.
 
@@ -106,11 +105,13 @@ reales.
 ## Mecanismo implementado
 
 1. Solo los Grupos regulares aportan postulantes admisibles.
-2. Los postulantes se ordenan por percentil RSH ascendente (menor = más
-   vulnerable) y se agrupan en **baldes** de ancho igual a la tolerancia.
-3. Dentro de cada balde se ordena por cargo, luego por el ratio
-   `Nivel Medio / NNJ` del Grupo. Si la diferencia de ratios es menor al umbral,
-   se declara **empate técnico**.
+2. Los postulantes se ordenan por tramo RSH ascendente (menor = más
+   vulnerable), según el tramo asignado en el certificado del Registro Social
+   de Hogares. Quienes comparten el mismo tramo se consideran empatados en
+   ese criterio.
+3. A igual tramo se ordena por cargo, luego por el ratio `Nivel Medio / NNJ`
+   del Grupo. Si la diferencia de ratios es menor al umbral, se declara
+   **empate técnico**.
 4. El fondo se reparte de forma decreciente según la curva elegida. La
    diferencia entre el primer y el último monto no supera el parámetro de
    diferencia relativa máxima. Nadie recibe más que el costo del curso.
@@ -132,7 +133,7 @@ El botón **Descargar PDF** genera un documento A4 con:
 - Nota metodológica.
 
 En el modo de cálculo, **Exportar CSV** descarga la nómina del ranking con
-puesto, postulante, Grupo, cargo, RSH, balde, ratio, empate y monto.
+puesto, postulante, Grupo, cargo, tramo RSH, ratio, empate y monto.
 
 La generación del PDF se carga de forma diferida para no aumentar el tamaño
 inicial de la aplicación.
